@@ -113,6 +113,19 @@ x-amz-cf-id: bJF6JqGnCIDaPQXdJIZAQF17po6fzP19FCJH5dYqtQ3-Bxht9gW5-w==
 ４．初回デプロイ、plan・apply・ログを目で見て記録した。
 
 - AI ツールを使った箇所と、自分で確かめた範囲：
+月額試算を、利用量を仮定して積み上げる。
+
+１．1 か月の質問数を仮定（利用者 100 人 × 1 日 10 回 × 20 日 = 20,000 回）
+２．1 回あたりの入力・出力のトークン数を、STEP 5 のログの usage で確かめた。
+"usage": {"inputTokens": 65, "outputTokens": 418, "totalTokens": 483, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+３．使ったモデル（terraform output model_id）の入力・出力の単価を、Amazon Bedrock の料金ページ で調べた。
+us.amazon.nova-lite-v1:0
+Amazon Nova Lite	USD 0.06	USD 0.24
+
+推論の月額 = 質問数 ×（入力トークン数 × 入力単価 ＋ 出力トークン数 × 出力単価）で計算：
+20000×（65/1000000×0.06＋418/1000000×0.24）＝2.03
+
+
 - 気づき・疑問：
 Bedrock LLM チャットボットに、「アドラーが言う「価値低減傾向」とは何か説明してください。」と聞いたが、誤った解答が得られた。
 
